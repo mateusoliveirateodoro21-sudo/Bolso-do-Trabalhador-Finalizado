@@ -87,3 +87,15 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);margin:0 -20px;padd
 .steps.sm{margin:4px 0 20px}.steps.sm li{padding:12px 12px 12px;flex-direction:row;align-items:center;gap:10px}.steps.sm li::before{width:28px;height:28px;margin:0;flex:none;font-size:14px}.steps.sm b{font-size:14.5px;font-weight:600;line-height:1.35}
 @media(max-width:700px){.steps{grid-template-columns:1fr}}
 .how .note2{border-left:5px solid var(--sun);background:var(--sf);padding:10px 14px;border-radius:0 10px 10px 0;font-size:15px;color:var(--mut)}
+/* Veja também v2 */
+main>h2:has(+.cards.rel){display:flex;align-items:center;gap:10px;font-size:1.3rem;margin:40px 0 0}
+main>h2:has(+.cards.rel)::before{content:"";flex:none;width:8px;height:26px;border-radius:4px;background:var(--sun)}
+.cards.rel{grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 40px}
+.cards.rel a{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic b" "ic s" "ic e";grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:4px;align-content:start;padding:14px 16px;background:var(--sf);border:2px solid var(--ink);border-radius:14px;color:var(--ink)}
+.cards.rel a:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--sun);border-color:var(--ink)}
+.cards.rel .ic{grid-area:ic;width:44px;height:44px;margin:0;border-radius:12px;border:2px solid #151515}
+.cards.rel .ic svg{width:22px;height:22px}
+.cards.rel b{grid-area:b;font-size:1rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cards.rel small{grid-area:s;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cards.rel em{grid-area:e;align-self:end;justify-self:start;margin-top:6px;padding:4px 12px;background:var(--sun);color:#111;border-radius:999px;font-size:13px;line-height:1.3}
+@media(max-width:560px){.cards.rel{grid-template-columns:1fr;gap:10px}.cards.rel a{padding:12px 14px;column-gap:12px}.cards.rel .ic{width:40px;height:40px}.cards.rel small{display:none}.cards.rel b{-webkit-line-clamp:3}}
