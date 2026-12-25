@@ -97,7 +97,7 @@ details{border:2px solid var(--line);border-radius:14px;padding:4px 16px}summary
 .tm{font-weight:700;margin:20px 0 10px}.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{border-color:var(--line);padding:6px 14px;font-size:16px;gap:8px}
 .cp{display:grid;grid-template-columns:48px 1fr 150px;gap:12px;align-items:center;padding-block:9px;border-bottom:1px solid var(--line);font-weight:600;line-height:1.25}
 main .din input{width:100%;border:2px solid var(--ink);background:var(--bg);height:54px;padding:0 10px 0 44px;font-size:19px;font-weight:700}main .din>span{left:12px;font-size:17px;line-height:54px}main .gr input{height:64px;font-size:28px;padding-left:58px}main .gr>span{line-height:64px;font-size:22px}
-main .op{--b:0}.op.g3{grid-template-columns:repeat(3,1fr)}.op.g3 b{font-size:19px;white-space:nowrap}.op.g3 button{padding:10px 4px}
+main .op{--b:0}
 .pe{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:2px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}.pe p{text-align:center;margin-bottom:8px}.pe .w>div{display:grid;grid-template-columns:1fr 2fr;gap:10px}.pe button{min-height:54px;font-size:18px}.pe b.er{display:inline}
 .emp{padding-bottom:120px}.emp #toast{bottom:130px}.emp .q1{border:0}
 .h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}main .h h2{margin:0}.mu{min-height:44px;padding:4px 14px;font-size:15px}
@@ -256,9 +256,8 @@ const E=[null,
  +(a.modo==='calc'?`<div class="q1"><label for="w-out">Tem outros descontos? (vale, plano de saúde)</label><div class="din gr"><span>R$</span><input id="w-out" data-w="outros" value="${inp(a.outros)}" placeholder="0,00" inputmode="decimal" autocomplete="off"></div></div><p class="ps" id="wprev"></p>`:'')
  +`<button class="wide" data-a="semsal">Não tenho salário fixo</button>`},
 ()=>topo('Você recebe mais alguma coisa todo mês?','Preencha só o que você recebe. O resto pode ficar em branco.')+campos('g',LG,XG)+`<button class="wide mt" data-a="form" data-v="g">${ic('mais')}Colocar outro ganho</button>`,
-()=>{const i=fixo('d',GM),v=i?val(i,ym):0,e=mes(ym).e,um=S.inv.length<2;return topo('Quanto você quer guardar por mês?','Separe este valor primeiro, antes de gastar. Pode começar com pouco.')
- +(e?`<div class="op g3">${[5,10,20].map(p=>{const q=Math.round(e*p/100);return`<button data-a="pct" data-v="${q}" id="pc-${p}" aria-pressed="${v===q}"><b>R$ ${R0(q)}</b><span>R$ ${p} de cada R$ 100</span></button>`}).join('')}</div>`:'')
- +`<div class="q1" style="margin-top:20px"><label for="w-gm">${e?'Ou escolha outro valor':'Escolha um valor'}</label><div class="din gr"><span>R$</span><input id="w-gm" data-w="d" data-n="${GM}" value="${inp(v)}" placeholder="0,00" inputmode="decimal" autocomplete="off"></div></div>`
+()=>{const i=fixo('d',GM),v=i?val(i,ym):0,um=S.inv.length<2;return topo('Quanto você quer guardar por mês?','Você decide quanto. Separe este valor primeiro, antes de gastar.')
+ +`<div class="q1" style="margin-top:20px"><label for="w-gm">Digite o valor que você escolher</label><div class="din gr"><span>R$</span><input id="w-gm" data-w="d" data-n="${GM}" value="${inp(v)}" placeholder="0,00" inputmode="decimal" autocomplete="off"></div></div>`
  +(um?`<div class="q1"><label for="w-res">Já tem algum dinheiro guardado? Quanto?</label><div class="din gr"><span>R$</span><input id="w-res" data-w="res" value="${inp(S.inv[0]?.valor||0)}" placeholder="0,00" inputmode="decimal" autocomplete="off"></div></div>`:'')
  +`<button class="wide" data-a="naoguarda">Agora não consigo guardar</button>`},
 ()=>topo('Quanto você gasta com a casa?','Coloque o valor de um mês. Se não sabe certinho, coloque um valor aproximado.')+campos('d',LC,XC,4)+`<button class="wide mt" data-a="form" data-v="d">${ic('mais')}Outra conta, com outro nome</button>`,
@@ -409,7 +408,7 @@ const A={
  segue(){if(passo===1){const a=salMes(ym);if(!a.liq&&!false){$('#wer').textContent=a.modo?'Coloque o valor do salário para continuar.':'Escolha uma das opções acima para continuar.';($('#w-sal')||$('#mo-liq')).focus();return}}volta||passo===NP?fim():vai(passo+1)},
  modo(v){const a=pega(S.sal,ym)||{bruto:0,dep:0,outros:0,liq:0,horas:210};S.sal[ym]={...a,modo:v};tela();$('#w-sal').focus()},
  semsal(){S.sal[ym]={modo:'liq',bruto:0,dep:0,outros:0,liq:0,horas:210};volta?fim():vai(2)},
- pct(v){poe('d',GM,+v);tela()},naoguarda(){poe('d',GM,0);volta?fim():vai(4)},
+ naoguarda(){poe('d',GM,0);volta?fim():vai(4)},
  zero(){marca();S=vazio();ym=HOJE;volta=false;vai(1)},
  undo(){if(antes){const p=S.passo;S=JSON.parse(antes);if(zerou){vista=zerou.vista;ym=zerou.ym;zerou=null}else S.passo=p;antes=null;$('#toast').hidden=true;tela()}},
  pago(_,id){const i=acha(id),g=i.cat===G&&i.tipo==='fixa';marca();if(i.pago[ym])delete i.pago[ym];else i.pago[ym]=true;
