@@ -9,7 +9,6 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(self!==top){document.documentElement.style.display="none";try{top.location=self.location}catch(e){}}</script>
@@ -221,9 +220,9 @@ function nota(m){const x=mes(m);if(!x.e||!x.s)return null;const L=S.itens.filter
  const P=[['O dinheiro dá para o mês',x.sob>=0?3:-x.sob/x.e<=.1?1.5:-x.sob/x.e<=.25?.5:0,3],['Investimento',pInv(x.g/x.e),3],['Parcelas sob controle',tp<=.3?3:tp<=.5?1.5:0,3],['Contas em dia',at.length?0:1,1]];
  const T=P.reduce((s,p)=>s+p[1],0),n=Math.round(T),falta=P.map(p=>p[2]-p[1]);let k=x.sob<0?0:falta.indexOf(Math.max(...falta)),dica,novo=T+falta[k];
  const flex=Object.entries(x.c).filter(c=>c[1]&&!['Moradia','Contas da casa','Saúde','Educação','Cartão e dívidas',G].includes(c[0])).sort((a,b)=>b[1]-a[1])[0]||Object.entries(x.c).filter(c=>c[0]!==G).sort((a,b)=>b[1]-a[1])[0],onde=flex?flex[0]:'';
- if(Math.max(...falta)<.05){dica=`Em ${px}, repita o que deu certo: invista ${R(x.g)} logo que o salário cair.`;novo=T}
+ if(Math.max(...falta)<.05){dica=`Em ${px}, repita o que deu certo: separe o investimento logo que o salário cair.`;novo=T}
  else if(k===0)dica=`Em ${px}, tente gastar ${R(-x.sob)} a menos.${onde?` Comece por ${onde.toLowerCase()}, que levou ${R(x.c[onde])}.`:''}`;
- else if(k===1){const meta=Math.ceil(x.e*.1/10)*10,mais=Math.min(meta-x.g,Math.floor(x.sob/10)*10);if(mais>=10){const t=r2(x.g+mais);dica=x.g?`Em ${px}, invista ${R(mais)} a mais. Fica ${R(t)} no mês.`:`Em ${px}, separe ${R(t)} para investir logo que o salário cair.`;novo=T-P[1][1]+pInv(t/x.e)}else{dica=`Em ${px}, corte um pouco${onde?' em '+onde.toLowerCase():''} e separe ${R(20)} para investir.`;novo=T-P[1][1]+pInv((x.g+20)/x.e)}}
+ else if(k===1){novo=T;dica=x.sob<10?`Em ${px}, corte um pouco${onde?' em '+onde.toLowerCase():''} para conseguir investir. Você escolhe quanto.`:x.g?`Em ${px}, tente investir um pouco mais. Você escolhe quanto.`:`Em ${px}, separe um valor para investir logo que o salário cair. Você escolhe quanto.`}
  else if(k===2){const u=par.map(i=>[add(i.ini,i.n-i.off-1),i.nome]).sort()[0];dica=`Em ${px}, não faça parcela nova. ${u[1]} termina em ${nome(u[0])} e vai aliviar o seu mês.`;novo=T}
  else dica=at.length===1?`Em ${px}, pague ${at[0].nome} até o dia do vencimento.`:`Em ${px}, coloque primeiro as contas com data. Neste mês, ${at.length} passaram do dia ou ficaram sem marcar.`;
  const f=n>=9?['Excelente!','ver',['Você está no comando do seu dinheiro. Continue assim!','Cada mês assim deixa o seu futuro mais tranquilo.']]:n>=8?['Muito bem!','ver',['Você está perto do topo. Um passo pequeno já faz diferença.','O mais importante você já faz. Agora é só ajustar.']]:n>=5?['Bom caminho!','azu',['Você já sabe para onde vai o seu dinheiro. Agora escolha uma mudança só.','Devagar também se chega lá. O próximo mês pode ser melhor.']]:['Dá para virar o jogo!','lar',['Um mês difícil não define você. Comece com uma mudança só.','Olhar para as contas já é um passo de coragem. Siga em frente.']];
